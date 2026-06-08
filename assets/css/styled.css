@@ -1,0 +1,324 @@
+/* ====================================
+   1. RESET E CONFIGURAÇÕES GERAIS
+   ==================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0d1117; /* Fundo escuro profundo */
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+              /* Bloqueia barras de rolagem por causa das animações */
+    position: relative;
+}
+
+main {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    z-index: 2; /* Mantém o conteúdo na frente das bolas do fundo */
+}
+/* ====================================
+   2. ELEMENTO DE FUNDO (CÍRCULO MÁGICO)
+   ==================================== */
+.roda {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    
+    /* Cria a área flexível que centraliza tudo no monitor */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: -1 !important;
+    opacity: 0.90 !important;
+    pointer-events: none !important;
+}
+
+/* A imagem recebe o tamanho e o motor de giro */
+.roda img {
+    width: min(85vw, 85vh) !important;
+    height: min(85vw, 85vh) !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    
+    /* O MOTOR DE GIRO DEFINITIVO (Mude 60s se quiser mais rápido ou devagar) */
+    animation: girarGeral 60s linear infinite !important;
+}
+
+/* Criando um nome de animação totalmente novo para limpar o cache do navegador */
+@keyframes girarGeral {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ====================================
+   3. SEÇÃO DE PERFIL (FOTO E BIO)
+   ==================================== */
+section:first-of-type {
+    margin-bottom: 32px;
+    animation: surgindoESubindo 0.8s ease-out forwards;
+}
+
+section img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Foto redonda */
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: #801a1a solid 2px;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+section img:hover{
+    transform: scale(1.04) translateY(-2px);
+    background-color: rgba(30, 41, 59, 0.9);
+}
+
+section img:hover{
+    border-color: #e22323; box-shadow: 0 0 20px rgba(243, 47, 47, 0.582);
+}
+
+section p {
+    font-size: 14px;
+    color: #94a3b8;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ====================================
+   4. CONTAINER DOS BOTÕES
+   ==================================== */
+.pai {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.spotify, .tiktok, .insta, .youtube {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1e293b99; 
+    backdrop-filter: blur(6px);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px;
+    cursor: pointer;
+    position: relative;
+    
+    opacity: 0; 
+    animation: surgindoESubindo 0.8s ease-out forwards;
+    
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Delays para o efeito cascata de entrada */
+.spotify { animation-delay: 0.2s; }
+.tiktok { animation-delay: 0.4s; }
+.insta  { animation-delay: 0.6s; }
+.youtube{ animation-delay: 0.8s;}
+
+/* Efeito Hover (mouse por cima) nos botões */
+.spotify:hover, .tiktok:hover, .insta:hover,.youtube {
+    transform: scale(1.04) translateY(-2px);
+    background-color: rgba(30, 41, 59, 0.9);
+}
+
+/* Alinhamento dos ícones dentro do botão */
+.pai img {
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    left: 20px;
+    margin: 5px;
+    background: transparent;
+    border: none;
+}
+
+/* Estilo do link de texto */
+.pai a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    width: 100%;
+    display: block;
+}
+
+/* Brilhos Neon específicos para cada rede social no hover */
+.spotify:hover { border-color: #25D366; box-shadow: 0 0 15px rgba(37, 211, 102, 0.5); } 
+.tiktok:hover { border-color: #ff0050; box-shadow: 0 0 15px rgba(255, 0, 80, 0.5); }  
+.insta:hover { border-color: #af30e1; box-shadow: 0 0 15px rgba(204, 48, 225, 0.5); }   
+.youtube:hover { border-color: #e01818; box-shadow: 0 0 15px rgba(225, 48, 48, 0.473); }  
+
+/* ====================================
+   5. ANIMAÇÃO DE ENTRADA DO CONTEÚDO
+   ==================================== */
+@keyframes surgindoESubindo {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#section_projetospai {
+    width: 600px;
+    height: 300px;
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    padding: 15px;
+    margin: 15px auto;
+}
+
+.projeto1, .projeto2, .projeto3 {
+    background-color:#1e293b99 ;
+    width: 500px;
+    height: 300px;
+    padding: 10px;
+    backdrop-filter: blur(6px);
+    border: 1px solid #334155;
+    border-radius: 8px;
+
+    animation-delay: 1.9s; 
+
+    transition:transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+
+    opacity: 0; 
+}
+
+.projeto1:hover{
+    border-color: #ffe600; box-shadow: 0 0 15px rgba(239, 243, 12, 0.5);
+}
+
+.projeto2:hover{
+    border-color: #e21fc1; box-shadow: 0 0 15px rgba(255, 0, 179, 0.5);
+}
+
+.projeto3:hover{
+    border-color: #d32525; box-shadow: 0 0 15px rgba(211, 37, 66, 0.5);
+}
+
+.projeto1{
+    animation: surgindoESubindo 0.3s ease-out forwards;
+} 
+.projeto2{
+    animation: surgindoESubindo 0.6s ease-out forwards;
+}
+.projeto3{
+    animation: surgindoESubindo 1.0s ease-out forwards;
+}
+.projeto1 h1, .projeto2 h1, .projeto3 h1{
+    font-size: 20px;
+    text-decoration: underline;
+    padding: 10px;
+    animation: surgindoESubindo 0.6s ease-out forwards;
+}
+
+.projeto1 p, .projeto2 p, .projeto3 p{
+    margin: 5px 0 0 0;
+    animation: surgindoESubindo 0.6s ease-out forwards;
+}
+
+.projeto1 h2, .projeto2 h2, .projeto3 h2{
+    font-size: 15px;
+    padding: 10px;
+    animation: surgindoESubindo 0.6s ease-out forwards;
+}
+
+.projeto1 a img, .projeto2 a img, .projeto3 a img {
+    width: 100% !important;
+    max-width: 150px !important;
+    height: auto !important;
+    
+    border-radius: 12px !important;
+       
+    padding: 4px;
+    border: none !important;
+    box-shadow: none;
+    
+    animation: surgindoESubindo 0.6s ease-out ;
+}
+
+body::before, body::after {
+    content: "";
+    position: fixed; /* MUDADO PARA FIXED: Garante que cubra a tela independente do scroll */
+    top: -50vh;      /* Começa um pouco acima para não dar tranco no loop */
+    left: 0;
+    width: 100vw;
+    height: 200vh;   /* Dobro da altura para o efeito infinito funcionar perfeitamente */
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Camada 1: Bolas Ciano Neon Espalhadas */
+body::before {
+    background-image: 
+        radial-gradient(circle, #fee500 3px, transparent 4px),
+        radial-gradient(circle, #fee500 2px, transparent 3px),
+        radial-gradient(circle, #fee500 4px, transparent 5px),
+        radial-gradient(circle, #fee500 2.5px, transparent 3.5px);
+    /* Larguras e alturas calibradas para espalhar por toda a tela (100% de largura) */
+    background-size: 25% 25%, 33% 33%, 50% 50%, 20% 40%;
+    background-position: 5% 10%, 40% 40%, 85% 15%, 95% 75%;
+    filter: drop-shadow(0 0 6px #fee500);
+    animation: bolhasInfinitas 20s linear infinite;
+    opacity: 0.60;
+}
+
+/* Camada 2: Bolas Rosa Neon Espalhadas */
+body::after {
+    background-image: 
+        radial-gradient(circle, #ff0022 2px, transparent 3px),
+        radial-gradient(circle, #ff0022 4px, transparent 5px),
+        radial-gradient(circle, #ff0022 3px, transparent 4px),
+        radial-gradient(circle, #ff0022 2px, transparent 3px);
+    background-size: 30% 30%, 45% 45%, 25% 25%, 35% 50%;
+    background-position: 75% 20%, 15% 65%, 55% 85%, 90% 45%;
+    filter: drop-shadow(0 0 6px #ff0000);
+    animation: bolhasInfinitas 28s linear infinite;
+    opacity: 0.60;
+    animation-delay: -10s; /* Evita iniciar com a tela limpa */
+}
+
+/* Animação corrigida para andar metade do tamanho do container (200vh -> -100vh) */
+@keyframes bolhasInfinitas {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-100vh);
+    }
+}
+
+/* Animação que faz o fundo rodar sem emendas */
+@keyframes bolhasInfinitas {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-100vh);
+    }
+}
