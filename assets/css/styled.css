@@ -8,6 +8,8 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+
+
 body {
     background-color: #0d1117; /* Fundo escuro profundo */
     color: #f8fafc;
@@ -16,8 +18,8 @@ body {
     align-items: center;
     min-height: 100vh;
     padding: 20px;
-              /* Bloqueia barras de rolagem por causa das animações */
     position: relative;
+    overflow-x: hidden; /* Evita barras de rolagem horizontais indesejadas */
 }
 
 main {
@@ -26,6 +28,7 @@ main {
     text-align: center;
     z-index: 2; /* Mantém o conteúdo na frente das bolas do fundo */
 }
+
 /* ====================================
    2. ELEMENTO DE FUNDO (CÍRCULO MÁGICO)
    ==================================== */
@@ -55,18 +58,13 @@ main {
     object-fit: contain !important;
     margin: 0 !important;
     
-    /* O MOTOR DE GIRO DEFINITIVO (Mude 60s se quiser mais rápido ou devagar) */
+    /* O MOTOR DE GIRO DEFINITIVO */
     animation: girarGeral 60s linear infinite !important;
 }
 
-/* Criando um nome de animação totalmente novo para limpar o cache do navegador */
 @keyframes girarGeral {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 /* ====================================
@@ -75,6 +73,15 @@ main {
 section:first-of-type {
     margin-bottom: 32px;
     animation: surgindoESubindo 0.8s ease-out forwards;
+}
+
+section:first-of-type p {
+    font-size: 15px;
+    color: #ffffffcc; /* Branco puro */
+    line-height: 1.5;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); /* Sombra para ignorar o fundo dourado */
+    max-width: 520px;
+    margin: 0 auto;
 }
 
 section img {
@@ -87,13 +94,11 @@ section img {
     transition: transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
-section img:hover{
+section img:hover {
     transform: scale(1.04) translateY(-2px);
     background-color: rgba(30, 41, 59, 0.9);
-}
-
-section img:hover{
-    border-color: #e22323; box-shadow: 0 0 20px rgba(243, 47, 47, 0.582);
+    border-color: #e22323; 
+    box-shadow: 0 0 20px rgba(243, 47, 47, 0.582);
 }
 
 section p {
@@ -126,18 +131,17 @@ section p {
     
     opacity: 0; 
     animation: surgindoESubindo 0.8s ease-out forwards;
-    
     transition: transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 /* Delays para o efeito cascata de entrada */
 .spotify { animation-delay: 0.2s; }
-.tiktok { animation-delay: 0.4s; }
-.insta  { animation-delay: 0.6s; }
-.youtube{ animation-delay: 0.8s;}
+.tiktok  { animation-delay: 0.4s; }
+.insta   { animation-delay: 0.6s; }
+.youtube { animation-delay: 0.8s; }
 
-/* Efeito Hover (mouse por cima) nos botões */
-.spotify:hover, .tiktok:hover, .insta:hover,.youtube {
+/* Efeito Hover nos botões */
+.spotify:hover, .tiktok:hover, .insta:hover, .youtube:hover {
     transform: scale(1.04) translateY(-2px);
     background-color: rgba(30, 41, 59, 0.9);
 }
@@ -165,12 +169,87 @@ section p {
 
 /* Brilhos Neon específicos para cada rede social no hover */
 .spotify:hover { border-color: #25D366; box-shadow: 0 0 15px rgba(37, 211, 102, 0.5); } 
-.tiktok:hover { border-color: #ff0050; box-shadow: 0 0 15px rgba(255, 0, 80, 0.5); }  
-.insta:hover { border-color: #af30e1; box-shadow: 0 0 15px rgba(204, 48, 225, 0.5); }   
+.tiktok:hover  { border-color: #ff0050; box-shadow: 0 0 15px rgba(255, 0, 80, 0.5); }  
+.insta:hover   { border-color: #af30e1; box-shadow: 0 0 15px rgba(204, 48, 225, 0.5); }   
 .youtube:hover { border-color: #e01818; box-shadow: 0 0 15px rgba(225, 48, 48, 0.473); }  
 
 /* ====================================
-   5. ANIMAÇÃO DE ENTRADA DO CONTEÚDO
+   5. SEÇÃO DE PROJETOS (RESPONSIVA)
+   ==================================== */
+#section_projetospai {
+    width: 100%;                  /* Ocupa a largura total do ecrã disponível */
+    max-width: 650px;             /* Mantém o limite alinhado ao conteúdo principal */
+    display: flex;
+    flex-direction: column;       /* Mobile-First: Em telemóveis ficam empilhados na vertical */
+    gap: 20px;
+    padding: 15px 0;
+    margin: 20px auto;
+}
+
+.projeto1, .projeto2, .projeto3 {
+    background-color: #1e293b99;
+    width: 100%;                  /* Fluido: adapta-se ao ecrã */
+    min-height: 300px;            /* Evita que o texto quebre ou saia fora do bloco */
+    padding: 20px;
+    backdrop-filter: blur(6px);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    opacity: 0; 
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Hovers dos projetos */
+.projeto1:hover { border-color: #ffe600; box-shadow: 0 0 15px rgba(239, 243, 12, 0.5); transform: scale(1.02); }
+.projeto2:hover { border-color: #e21fc1; box-shadow: 0 0 15px rgba(255, 0, 179, 0.5); transform: scale(1.02); }
+.projeto3:hover { border-color: #d32525; box-shadow: 0 0 15px rgba(211, 37, 66, 0.5); transform: scale(1.02); }
+
+/* Animações sequenciais dos projetos */
+.projeto1 { animation: surgindoESubindo 0.6s ease-out 1.0s forwards; } 
+.projeto2 { animation: surgindoESubindo 0.6s ease-out 1.2s forwards; }
+.projeto3 { animation: surgindoESubindo 0.6s ease-out 1.4s forwards; }
+
+.projeto1 h1, .projeto2 h1, .projeto3 h1 {
+    font-size: 20px;
+    text-decoration: underline;
+    padding: 10px 0;
+}
+
+.projeto1 p, .projeto2 p, .projeto3 p {
+    margin: 10px 0;
+    color: #cbd5e1;
+}
+
+.projeto1 h2, .projeto2 h2, .projeto3 h2 {
+    font-size: 15px;
+    padding: 10px 0;
+}
+
+.projeto1 a img, .projeto2 a img, .projeto3 a img {
+    width: 100% !important;
+    max-width: 150px !important;
+    height: auto !important;
+    border-radius: 12px !important;
+    padding: 4px;
+    border: none !important;
+    box-shadow: none;
+}
+
+/* ====================================
+   6. MEDIA QUERIES (Para Computadores/Tablets)
+   ==================================== */
+/* Quando o ecrã for maior que 600px, muda para o modo horizontal lado a lado */
+@media (min-width: 600px) {
+    #section_projetospai {
+        flex-direction: row;      /* Projetos ficam alinhados horizontalmente */
+    }
+    
+    .projeto1, .projeto2, .projeto3 {
+        width: calc(33.33% - 14px); /* Divide o espaço igualmente por 3 subtraindo o espaço do gap */
+    }
+}
+
+/* ====================================
+   7. ANIMAÇÕES DE ENTRADA E FUNDO
    ==================================== */
 @keyframes surgindoESubindo {
     from {
@@ -183,104 +262,24 @@ section p {
     }
 }
 
-#section_projetospai {
-    width: 600px;
-    height: 300px;
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
-    padding: 15px;
-    margin: 15px auto;
-}
-
-.projeto1, .projeto2, .projeto3 {
-    background-color:#1e293b99 ;
-    width: 500px;
-    height: 300px;
-    padding: 10px;
-    backdrop-filter: blur(6px);
-    border: 1px solid #334155;
-    border-radius: 8px;
-
-    animation-delay: 1.9s; 
-
-    transition:transform 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
-
-    opacity: 0; 
-}
-
-.projeto1:hover{
-    border-color: #ffe600; box-shadow: 0 0 15px rgba(239, 243, 12, 0.5);
-}
-
-.projeto2:hover{
-    border-color: #e21fc1; box-shadow: 0 0 15px rgba(255, 0, 179, 0.5);
-}
-
-.projeto3:hover{
-    border-color: #d32525; box-shadow: 0 0 15px rgba(211, 37, 66, 0.5);
-}
-
-.projeto1{
-    animation: surgindoESubindo 0.3s ease-out forwards;
-} 
-.projeto2{
-    animation: surgindoESubindo 0.6s ease-out forwards;
-}
-.projeto3{
-    animation: surgindoESubindo 1.0s ease-out forwards;
-}
-.projeto1 h1, .projeto2 h1, .projeto3 h1{
-    font-size: 20px;
-    text-decoration: underline;
-    padding: 10px;
-    animation: surgindoESubindo 0.6s ease-out forwards;
-}
-
-.projeto1 p, .projeto2 p, .projeto3 p{
-    margin: 5px 0 0 0;
-    animation: surgindoESubindo 0.6s ease-out forwards;
-}
-
-.projeto1 h2, .projeto2 h2, .projeto3 h2{
-    font-size: 15px;
-    padding: 10px;
-    animation: surgindoESubindo 0.6s ease-out forwards;
-}
-
-.projeto1 a img, .projeto2 a img, .projeto3 a img {
-    width: 100% !important;
-    max-width: 150px !important;
-    height: auto !important;
-    
-    border-radius: 12px !important;
-       
-    padding: 4px;
-    border: none !important;
-    box-shadow: none;
-    
-    animation: surgindoESubindo 0.6s ease-out ;
-}
-
 body::before, body::after {
     content: "";
-    position: fixed; /* MUDADO PARA FIXED: Garante que cubra a tela independente do scroll */
-    top: -50vh;      /* Começa um pouco acima para não dar tranco no loop */
+    position: fixed; 
+    top: -50vh;      
     left: 0;
     width: 100vw;
-    height: 200vh;   /* Dobro da altura para o efeito infinito funcionar perfeitamente */
+    height: 200vh;   
     z-index: 1;
     pointer-events: none;
 }
 
-/* Camada 1: Bolas Ciano Neon Espalhadas */
+/* Camada 1: Bolas Amarelas Neon Espalhadas */
 body::before {
     background-image: 
         radial-gradient(circle, #fee500 3px, transparent 4px),
         radial-gradient(circle, #fee500 2px, transparent 3px),
         radial-gradient(circle, #fee500 4px, transparent 5px),
         radial-gradient(circle, #fee500 2.5px, transparent 3.5px);
-    /* Larguras e alturas calibradas para espalhar por toda a tela (100% de largura) */
     background-size: 25% 25%, 33% 33%, 50% 50%, 20% 40%;
     background-position: 5% 10%, 40% 40%, 85% 15%, 95% 75%;
     filter: drop-shadow(0 0 6px #fee500);
@@ -288,7 +287,7 @@ body::before {
     opacity: 0.60;
 }
 
-/* Camada 2: Bolas Rosa Neon Espalhadas */
+/* Camada 2: Bolas Vermelhas Neon Espalhadas */
 body::after {
     background-image: 
         radial-gradient(circle, #ff0022 2px, transparent 3px),
@@ -300,25 +299,10 @@ body::after {
     filter: drop-shadow(0 0 6px #ff0000);
     animation: bolhasInfinitas 28s linear infinite;
     opacity: 0.60;
-    animation-delay: -10s; /* Evita iniciar com a tela limpa */
+    animation-delay: -10s; 
 }
 
-/* Animação corrigida para andar metade do tamanho do container (200vh -> -100vh) */
 @keyframes bolhasInfinitas {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(-100vh);
-    }
-}
-
-/* Animação que faz o fundo rodar sem emendas */
-@keyframes bolhasInfinitas {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(-100vh);
-    }
+    from { transform: translateY(0); }
+    to { transform: translateY(-100vh); }
 }
