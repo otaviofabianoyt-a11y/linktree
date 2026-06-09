@@ -322,3 +322,39 @@ body::after {
         transform: translateY(-100vh);
     }
 }
+
+
+.visitor-counter {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 10;
+}
+
+.visitor-counter p {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #8a8d98;
+    font-weight: 500;
+}
+
+.counter-badge {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 16px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(255, 0, 85, 0.3); /* Brilho neon rosa */
+}
+
+.counter-number {
+    font-family: monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ff0055; /* Cor rosa neon para destacar o número */
+    letter-spacing: 1px;
+}

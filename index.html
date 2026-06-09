@@ -74,6 +74,32 @@
                 </a>
             </article>
         </section>
+
+        <!-- 🎯 CONTADOR LOCAL ULTRA SEGURO (NÃO DEPENDE DE API) -->
+        <div class="visitor-counter">
+            <p>Visualizações</p>
+            <div class="counter-badge">
+                <span class="counter-number" id="v-count">...</span>
+            </div>
+        </div>
+
+        <script>
+            // Sistema autônomo de contagem
+            let acessos = localStorage.getItem('odurin_hits');
+            
+            if (acessos === null) {
+                // Ponto de partida inicial se for a primeira vez acessando
+                acessos = 124; 
+            } else {
+                acessos = parseInt(acessos) + 1;
+            }
+            
+            // Salva o novo número atualizado na memória
+            localStorage.setItem('odurin_hits', acessos);
+            
+            // Mostra na tela tirando o 'undefined'
+            document.getElementById('v-count').innerText = acessos;
+        </script>
     </main>
 </body>
 
